@@ -39,7 +39,7 @@ Crystal Ball 是一个基于 LLM 的业务模拟工具。上传你的真实业�
 ### 安装
 
 ```bash
-git clone https://github.com/your-username/crystal-ball.git
+git clone https://github.com/iforcev8/crystal-ball.git
 cd crystal-ball
 
 # 后端
