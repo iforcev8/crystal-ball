@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      target: backend
+    ports:
+      - "5678:5678"
+    env_file: .env
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      target: frontend-build
+    command: ["npx", "vite", "--host", "0.0.0.0", "--port", "1234"]
+    ports:
+      - "1234:1234"
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_BASE=http://backend:5678
+    restart: unless-stopped
