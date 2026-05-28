@@ -57,15 +57,15 @@ cp .env.example .env
 ### 运行
 
 ```bash
-# 终端 1：后端 (端口 5678)
+# 终端 1：后端 (端口 8000)
 source .venv/bin/activate
 python -m backend.main
 
-# 终端 2：前端 (端口 1234)
+# 终端 2：前端 (端口 3000)
 cd frontend && npm run dev
 ```
 
-打开 http://localhost:1234 即可使用。首次启动默认进入 Demo 模式，可直接体验完整流程。
+打开 http://localhost:3000 即可使用。首次启动默认进入 Demo 模式，可直接体验完整流程。
 
 ### Docker 一键部署
 

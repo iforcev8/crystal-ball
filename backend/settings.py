@@ -28,7 +28,7 @@ class Settings(BaseSettings):
 
     # ── 服务 ─────────────────────────────────────
     host: str = "0.0.0.0"
-    port: int = 5678
+    port: int = 8000
     debug: bool = True
 
     # ── 文件上传 ─────────────────────────────────
