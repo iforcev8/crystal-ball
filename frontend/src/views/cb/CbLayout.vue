@@ -48,7 +48,7 @@
             <span class="cb-mode-mark" :class="{ live: !cbStore.demoMode }">{{ cbStore.demoMode ? '●' : '◉' }}</span>
             {{ cbStore.demoMode ? 'Demo 模式' : 'Live 模式' }}
           </span>
-          <input type="checkbox" :checked="!cbStore.demoMode" @change="e => setDemoMode(!e.target.checked)" />
+          <input type="checkbox" :checked="!cbStore.demoMode" @change="toggleMode" />
           <span class="cb-mode-switch"></span>
         </label>
 
@@ -65,8 +65,18 @@
 
 <script setup>
 import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { cbStore, setDemoMode } from '../../store/cbStore'
-import { session } from '../../store/sessionStore'
+import { session, setCurrentProject } from '../../store/sessionStore'
+
+const router = useRouter()
+
+function toggleMode(e) {
+  const toDemo = !e.target.checked
+  setDemoMode(toDemo)
+  setCurrentProject(null)
+  router.push('/projects')
+}
 
 const primaryNav = computed(() => [
   { to: '/',            icon: '◆', label: '首页' },

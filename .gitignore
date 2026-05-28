@@ -1,3 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pdb
+.pytest_cache/
+venv/
+.venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+eggs/
+.eggs/
+
+# Virtual environments
+.venv/
+env/
+venv/
+
+# Editor configs
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# macOS
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Environment / secrets
+.env
+.env.*
+secrets.yaml
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Docker
+.docker/
+**/docker-compose.override.yml
+
+# Jupyter
+.ipynb_checkpoints
+
+# Distribution / packaging
+pip-wheel-metadata/
+*.egg
+
+# Large uploaded/demo data
+backend/scripts/uploads/
+backend/scripts/runs/
+backend/scripts/projects/
 .env
 __pycache__/
 *.pyc

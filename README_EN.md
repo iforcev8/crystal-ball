@@ -224,4 +224,4 @@ This project uses a **dual-license model**:
 - **Non-commercial use** (learning, research, education) — Free
 - **Commercial use** (production deployment, SaaS, product integration) — Requires commercial license
 
-See [LICENSE](LICENSE). For commercial licensing, contact: crystal-ball@example.com
+See [LICENSE](LICENSE). For commercial licensing, contact: wxyuc2@gmail.com

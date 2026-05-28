@@ -287,11 +287,16 @@ function saveToStorage(state) {
 
 const persisted = loadFromStorage()
 
+// 如果 persisted 里是空数组，应回退到 SAMPLE 数据
+function fallback(arr, sample) {
+  return (arr && arr.length > 0) ? arr : sample
+}
+
 export const cbStore = reactive({
-  datasets: persisted?.datasets || SAMPLE_DATASETS,
-  scenarios: persisted?.scenarios || SAMPLE_SCENARIOS,
-  runs: persisted?.runs || SAMPLE_RUNS,
-  projects: persisted?.projects || SAMPLE_PROJECTS,
+  datasets: fallback(persisted?.datasets, SAMPLE_DATASETS),
+  scenarios: fallback(persisted?.scenarios, SAMPLE_SCENARIOS),
+  runs: fallback(persisted?.runs, SAMPLE_RUNS),
+  projects: fallback(persisted?.projects, SAMPLE_PROJECTS),
   // 全局：Demo 模式（true=纯前端 mock，false=调真实后端）
   demoMode: persisted?.demoMode ?? true,
 })
@@ -300,7 +305,31 @@ export const cbStore = reactive({
 function persist() { saveToStorage(cbStore) }
 
 export function setDemoMode(v) {
-  cbStore.demoMode = !!v
+  const toDemo = !!v
+  cbStore.demoMode = toDemo
+  if (toDemo) {
+    // 切换到 Demo 模式：恢复 SAMPLE 数据
+    cbStore.datasets = [...SAMPLE_DATASETS]
+    cbStore.scenarios = [...SAMPLE_SCENARIOS]
+    cbStore.runs = [...SAMPLE_RUNS]
+    cbStore.projects = [...SAMPLE_PROJECTS]
+  } else {
+    // 切换到 Live 模式：清空 demo 数据，用户从后端加载
+    cbStore.datasets = []
+    cbStore.scenarios = []
+    cbStore.runs = []
+    cbStore.projects = []
+  }
+  persist()
+}
+
+/** 重置 Demo 数据（清除 localStorage 并恢复 SAMPLE 数据） */
+export function resetDemoData() {
+  cbStore.datasets = [...SAMPLE_DATASETS]
+  cbStore.scenarios = [...SAMPLE_SCENARIOS]
+  cbStore.runs = [...SAMPLE_RUNS]
+  cbStore.projects = [...SAMPLE_PROJECTS]
+  cbStore.demoMode = true
   persist()
 }
 

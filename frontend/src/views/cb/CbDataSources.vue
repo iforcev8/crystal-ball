@@ -166,6 +166,7 @@ import { ref, computed, reactive, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { uploadTable, uploadDocument, buildGraphFromTable, deleteDatasource } from '../../api/datasources'
 import { session, setDataset } from '../../store/sessionStore'
+import { cbStore, listDatasets } from '../../store/cbStore'
 
 const router = useRouter()
 
@@ -174,8 +175,31 @@ const datasetList = reactive([])
 const selectedId = ref('')
 const buildingGraph = ref(false)
 
-// 恢复上次上传的数据集（页面导航回来时）
+// 恢复上次上传的数据集（页面导航回来时）+ Demo 数据加载
 onMounted(() => {
+  // Demo 模式：加载 SAMPLE_DATASETS
+  if (cbStore.demoMode) {
+    const demoDs = listDatasets()
+    demoDs.forEach(ds => {
+      if (!datasetList.find(d => d.id === ds.id)) {
+        datasetList.push({
+          id: ds.id,
+          name: ds.name,
+          ext: ds.source?.toUpperCase() || 'CSV',
+          rows: ds.rows || 0,
+          columns: ds.columns || 0,
+          preview: ds.preview || [],
+          mapping: null,
+          updatedAt: ds.updatedAt,
+          tags: ds.tags,
+        })
+      }
+    })
+    if (datasetList.length > 0 && !selectedId.value) {
+      selectedId.value = datasetList[0].id
+    }
+  }
+
   if (session.dataset && !datasetList.find(d => d.id === session.dataset.fileId)) {
     const ds = session.dataset
     datasetList.push({

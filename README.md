@@ -224,4 +224,4 @@ crystal-ball/
 - **非商业用途**（学习、研究、教育）— 免费使用
 - **商业用途**（生产部署、SaaS、商业产品集成）— 需获取商业许可
 
-详见 [LICENSE](LICENSE)。商业授权请联系：crystal-ball@example.com
+详见 [LICENSE](LICENSE)。商业授权请联系：wxyuc2@gmail.com
